@@ -109,7 +109,7 @@ CODIGOS_PRODUCTO = {
 # 2. Carga y transformación adaptativa de datos
 @st.cache_data
 def cargar_datos():
-    ruta_drive = '/content/drive/MyDrive/BPA_2026-1/DatasetTP/df_Final.csv'
+    ruta_drive = 'df_Final.csv'
     df = pd.read_csv(ruta_drive)
 
     col_test_anio = [c for c in df.columns if c.lower() in ['anio', 'year', 'año']]
@@ -153,7 +153,7 @@ def cargar_datos():
 # 3. Carga del modelo Random Forest entrenado
 @st.cache_resource
 def cargar_modelo():
-    ruta_modelo = '/content/drive/MyDrive/BPA_2026-1/DatasetTP/final_modelo_RandomForest.joblib'
+    ruta_modelo = 'final_modelo_RandomForest.joblib'
     modelo = joblib.load(ruta_modelo)
     return modelo
 
